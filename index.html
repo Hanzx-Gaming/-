@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>ANONIMO - DNS PRIVATE</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ANONIMO - DNS PRIVADO</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
@@ -19,7 +20,8 @@ body{font-family:'Orbitron',sans-serif;background:#050508;color:#fff}
 .para{font-size:.76rem;color:#b0ffcb;line-height:1.4;margin:8px 0;min-height:48px}
 .uso{font-size:.66rem;color:rgba(255,255,255,.5);background:rgba(255,255,255,.06);padding:8px 10px;border-radius:8px;margin-bottom:10px}
 .dns{background:#000;border:1px dashed #00ff88;border-radius:8px;padding:10px;text-align:center;color:#00ff88;font-weight:900;font-size:.78rem;margin:10px 0;word-break:break-all}
-.btn{width:100%;background:linear-gradient(90deg,#00ff88,#fff,#ff2a2a);color:#000;border:none;border-radius:10px;padding:12px;font-weight:900;cursor:pointer;font-family:'Orbitron'}
+.btn{width:100%;background:linear-gradient(90deg,#00ff88,#fff,#ff2a2a);color:#000;border:none;border-radius:10px;padding:12px;font-weight:900;cursor:pointer;font-family:'Orbitron';transition:all .2s}
+.btn:active{transform:scale(0.98)}
 .tag{font-size:.6rem;padding:3px 10px;border-radius:20px;font-weight:900;display:inline-block}
 .tag-ads{background:#00ff88;color:#000}.tag-fam{background:#fff;color:#000}.tag-sec{background:#ff2a2a;color:#fff}.tag-game{background:#00bfff;color:#000}.tag-block{background:#ff00ff;color:#fff}
 .social-container{max-width:800px;margin:60px auto 20px;background:rgba(20,20,35,.7);border:1px solid rgba(0,255,136,.2);border-radius:12px;padding:2rem;text-align:center;box-shadow:0 0 25px rgba(0,255,136,.15)}
@@ -30,6 +32,7 @@ body{font-family:'Orbitron',sans-serif;background:#050508;color:#fff}
 .whatsapp{background:#25D366;color:#000}
 .tiktok{background:#000;border:1px solid #fe2c55}
 .instagram{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+footer{text-align:center;padding:30px;opacity:.4;border-top:1px solid rgba(0,255,136,.15);margin-top:40px}
 </style>
 </head>
 <body>
@@ -62,6 +65,49 @@ body{font-family:'Orbitron',sans-serif;background:#050508;color:#fff}
 <div class="card"><span class="tag tag-sec">ALEMANIA</span><h3>🇩🇪 PRIVADO EU</h3><div class="para">Alemania, sin logs. Ley Europea.</div><div class="uso">👉 Leyes de Europa.</div><div class="dns">dns3.digitalcourage.de</div><button class="btn" onclick="copiar('dns3.digitalcourage.de',this)">COPIAR</button></div>
 <div class="card"><span class="tag tag-sec">SUIZA</span><h3>👁️ 100% ANÓNIMO</h3><div class="para">Suiza, no guarda nada. 100% anónimo.</div><div class="uso">👉 Nadie debe saber.</div><div class="dns">dns.mullvad.net</div><button class="btn" onclick="copiar('dns.mullvad.net',this)">COPIAR</button></div>
 <div class="card"><span class="tag tag-block">APPLE</span><h3>📵 BLOQUEA RASTREO APPLE</h3><div class="para">Bloquea rastreo de Apple, iCloud.</div><div class="uso">👉 iPhone espía mucho.</div><div class="dns">no-apple.ahadns.net</div><button class="btn" onclick="copiar('no-apple.ahadns.net',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">GAMING</span><h3>⚡ GAMING PING BAJO</h3><div class="para">Cloudflare, baja ping Free Fire, COD, Roblox.</div><div class="uso">👉 Menos lag.</div><div class="dns">one.one.one.one</div><button class="btn" onclick="copiar('one.one.one.one',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">GOOGLE</span><h3>🌐 DESBLOQUEA TODO</h3><div class="para">Abre páginas que Telmex bloquea.</div><div class="uso">👉 Telmex bloquea páginas.</div><div class="dns">dns.google</div><button class="btn" onclick="copiar('dns.google',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">CONTROL</span><h3>🎛️ TÚ ELIGES HORARIOS</h3><div class="para">Bloqueas TikTok de 8pm a 6am, configurable.</div><div class="uso">👉 Control por horarios.</div><div class="dns">dns.nextdns.io</div><button class="btn" onclick="copiar('dns.nextdns.io',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">USA</span><h3>🇺🇸 USA NETFLIX</h3><div class="para">USA estable para Netflix, Disney+.</div><div class="uso">👉 Netflix se traba.</div><div class="dns">dns.aaasdns.com</div><button class="btn" onclick="copiar('dns.aaasdns.com',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">ANTI-CENSURA</span><h3>🧅 ANTI-CENSURA MX</h3><div class="para">Abre todo en México, OpenDNS.</div><div class="uso">👉 No abre página en MX.</div><div class="dns">dns.opendns.com</div><button class="btn" onclick="copiar('dns.opendns.com',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">JAPÓN</span><h3>🇯🇵 JAPÓN RÁPIDO</h3><div class="para">Japón, juegos asiáticos y anime sin lag.</div><div class="uso">👉 Juegos de Asia.</div><div class="dns">jp.tiar.app</div><button class="btn" onclick="copiar('jp.tiar.app',this)">COPIAR</button></div>
+</div>
+<div class="social-container">
+<div class="social-title">🔰 TE INVITO A SEGUIRME 🔰 </div>
+<a href="https://whatsapp.com/channel/0029VbDbQ5YISTkTelvtQF1j" target="_blank" class="social-btn whatsapp"><i class="fab fa-whatsapp"></i> CANAL DE WHATSAPP OFICIAL</a>
+<a href="https://www.tiktok.com/@Jxsusgtz_30" target="_blank" class="social-btn tiktok"><i class="fab fa-tiktok"></i> TIKTOK: Jxsusgtz_30</a>
+<a href="https://www.instagram.com/Jxsusgutierrez7" target="_blank" class="social-btn instagram"><i class="fab fa-instagram"></i> INSTAGRAM: Jxsusgutierrez7</a>
+</div>
+<footer>ANONIMO | 25 DNS | http://hanzx-gaming.github.io</footer>
+
+<script>
+function copiar(texto, boton){
+  // Copia al portapapeles compatible con todos los navegadores
+  navigator.clipboard.writeText(texto)
+  .then(() => {
+    boton.innerText = '✅ COPIADO';
+    setTimeout(() => {
+      boton.innerText = 'COPIAR';
+    }, 2000);
+  })
+  .catch(() => {
+    // Copia alternativa si falla el método moderno
+    const temp = document.createElement('textarea');
+    temp.value = texto;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand('copy');
+    document.body.removeChild(temp);
+    boton.innerText = '✅ COPIADO';
+    setTimeout(() => {
+      boton.innerText = 'COPIAR';
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>
+, iCloud.</div><div class="uso">👉 iPhone espía mucho.</div><div class="dns">no-apple.ahadns.net</div><button class="btn" onclick="copiar('no-apple.ahadns.net',this)">COPIAR</button></div>
 <div class="card"><span class="tag tag-game">GAMING</span><h3>⚡ GAMING PING BAJO</h3><div class="para">Cloudflare, baja ping Free Fire, COD, Roblox.</div><div class="uso">👉 Menos lag.</div><div class="dns">one.one.one.one</div><button class="btn" onclick="copiar('one.one.one.one',this)">COPIAR</button></div>
 <div class="card"><span class="tag tag-game">GOOGLE</span><h3>🌐 DESBLOQUEA TODO</h3><div class="para">Abre páginas que Telmex bloquea.</div><div class="uso">👉 Telmex bloquea páginas.</div><div class="dns">dns.google</div><button class="btn" onclick="copiar('dns.google',this)">COPIAR</button></div>
 <div class="card"><span class="tag tag-game">CONTROL</span><h3>🎛️ TÚ ELIGES HORARIOS</h3><div class="para">Bloqueas TikTok de 8pm a 6am, configurable.</div><div class="uso">👉 Control por horarios.</div><div class="dns">dns.nextdns.io</div><button class="btn" onclick="copiar('dns.nextdns.io',this)">COPIAR</button></div>
