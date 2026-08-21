@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>ANONIMO - DNS PRIVATE</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
@@ -21,6 +22,21 @@ body{font-family:'Orbitron',sans-serif;background:#050508;color:#fff}
 .btn{width:100%;background:linear-gradient(90deg,#00ff88,#fff,#ff2a2a);color:#000;border:none;border-radius:10px;padding:12px;font-weight:900;cursor:pointer;font-family:'Orbitron'}
 .tag{font-size:.6rem;padding:3px 10px;border-radius:20px;font-weight:900;display:inline-block}
 .tag-ads{background:#00ff88;color:#000}.tag-fam{background:#fff;color:#000}.tag-sec{background:#ff2a2a;color:#fff}.tag-game{background:#00bfff;color:#000}.tag-block{background:#ff00ff;color:#fff}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:99;align-items:center;justify-content:center;padding:20px}
+#modal.show{display:flex}
+.modal-box{background:#111;border:2px solid #00ff88;border-radius:18px;max-width:500px;width:100%;padding:22px;animation:pop .3s}
+@keyframes pop{from{transform:scale(.8)}to{transform:scale(1)}}
+.paso{background:rgba(255,255,255,.06);padding:10px 12px;border-radius:10px;margin:8px 0;font-size:.75rem;line-height:1.4}
+.paso b{color:#00ff88}
+.close{width:100%;margin-top:12px;background:#00ff88;border:none;padding:12px;border-radius:10px;font-weight:900;cursor:pointer;font-family:'Orbitron'}
+.social-container{max-width:800px;margin:60px auto 20px;background:rgba(20,20,35,.7);border:1px solid rgba(0,255,136,.2);border-radius:12px;padding:2rem;text-align:center;box-shadow:0 0 25px rgba(0,255,136,.15)}
+.social-title{color:#00ff88;margin-bottom:1.2rem;letter-spacing:2px;text-transform:uppercase;font-weight:900}
+.social-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:.95rem;margin-bottom:.9rem;border-radius:8px;color:#fff;text-decoration:none;font-weight:900;font-size:.95rem;transition:.2s}
+.social-btn:hover{transform:translateY(-2px);filter:brightness(1.2)}
+.social-btn i{font-size:1.5rem;width:28px}
+.whatsapp{background:#25D366;color:#000}
+.tiktok{background:#000;border:1px solid #fe2c55}
+.instagram{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
 </style>
 </head>
 <body>
@@ -34,32 +50,63 @@ body{font-family:'Orbitron',sans-serif;background:#050508;color:#fff}
 <p style="opacity:.6">25 DNS PRIVADOS UTILES GRATIS</p>
 </div>
 <div class="grid">
-<div class="card"><span class="tag tag-ads">SIN ADS</span><h3>🚫 SIN ANUNCIOS</h3><div class="para">Quita anuncios de apps, juegos y Chrome. Ya no ves anuncios de 30 seg en YouTube y juegos.</div><div class="uso">👉 ÚSALO SI: Te hartan los anuncios.</div><div class="dns">dns.adguard-dns.com</div><button class="btn" onclick="navigator.clipboard.writeText('dns.adguard-dns.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-ads">ANTI-RASTREO</span><h3>🚫+🕵️ SIN RASTREO</h3><div class="para">Bloquea ads + evita que FB y Google te espíen. Más privado, no saben que ves.</div><div class="uso">👉 ÚSALO SI: No quieres que te espíen.</div><div class="dns">p2.freedns.controld.com</div><button class="btn" onclick="navigator.clipboard.writeText('p2.freedns.controld.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-ads">MÓVIL</span><h3>📱 AHORRA DATOS</h3><div class="para">Versión ligera para celular. Gasta menos pila y datos Telcel/AT&T pero sin ads.</div><div class="uso">👉 ÚSALO SI: Tienes pocos datos.</div><div class="dns">dns.mobile.adguard.com</div><button class="btn" onclick="navigator.clipboard.writeText('dns.mobile.adguard.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-ads">YOUTUBE</span><h3>📺 YT SIN ANUNCIOS TV</h3><div class="para">Quita anuncios en Smart TV y YouTube app. Especial para tele.</div><div class="uso">👉 ÚSALO SI: Ves YouTube en tele y salen ads.</div><div class="dns">dns.adguard.com</div><button class="btn" onclick="navigator.clipboard.writeText('dns.adguard.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-block">NO GOOGLE</span><h3>🚫 BLOQUEA GOOGLE ADS</h3><div class="para">Bloquea todo rastro de Google Ads y seguimiento de Google. Navegación limpia.</div><div class="uso">👉 ÚSALO SI: Google te sigue a todos lados.</div><div class="dns">no-google.ahadns.net</div><button class="btn" onclick="navigator.clipboard.writeText('no-google.ahadns.net');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-game">GAMER ADS</span><h3>🎮 GAMER SIN ADS</h3><div class="para">Quita ads pero sin subir ping. Para jugar sin anuncios sin lag.</div><div class="uso">👉 ÚSALO SI: Juegas y quieres sin ads ni lag.</div><div class="dns">p1.freedns.controld.com</div><button class="btn" onclick="navigator.clipboard.writeText('p1.freedns.controld.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-fam">FAMILIA</span><h3>🔞 BLOQUEA PORNO</h3><div class="para">Bloquea páginas porno XXX y pone YouTube en modo niños seguro.</div><div class="uso">👉 ÚSALO SI: Prestas cel a niños.</div><div class="dns">family.cloudflare-dns.com</div><button class="btn" onclick="navigator.clipboard.writeText('family.cloudflare-dns.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-fam">TODO EN 1</span><h3>🔥 FAMILIA+ADS+VIRUS</h3><div class="para">El más completo: bloquea porno + ads + virus. 3 en 1, el más usado.</div><div class="uso">👉 ÚSALO SI: Quieres uno que haga todo.</div><div class="dns">family.adguard-dns.com</div><button class="btn" onclick="navigator.clipboard.writeText('family.adguard-dns.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-fam">EXTREMO</span><h3>👶 PROTECCIÓN EXTREMA</h3><div class="para">No deja usar VPN para saltárselo. Ni con trucos los niños pueden ver porno. Escuelas USA.</div><div class="uso">👉 ÚSALO SI: Niños que saben de VPN.</div><div class="dns">family-filter-dns.cleanbrowsing.org</div><button class="btn" onclick="navigator.clipboard.writeText('family-filter-dns.cleanbrowsing.org');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-fam">APUESTAS</span><h3>🎰 PORNO+APUESTAS</h3><div class="para">Bloquea porno + casinos online + apuestas. Para adicción.</div><div class="uso">👉 ÚSALO SI: Quieres bloquear apuestas.</div><div class="dns">adult-filter-dns.cleanbrowsing.org</div><button class="btn" onclick="navigator.clipboard.writeText('adult-filter-dns.cleanbrowsing.org');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-block">TIKTOK</span><h3>📵 BLOQUEA TIKTOK</h3><div class="para">Bloquea TikTok en todo el WiFi de tu casa si lo pones en el módem.</div><div class="uso">👉 ÚSALO SI: Hijos no dejan TikTok.</div><div class="dns">no-tiktok.ahadns.net</div><button class="btn" onclick="navigator.clipboard.writeText('no-tiktok.ahadns.net');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-block">FACEBOOK</span><h3>📵 BLOQUEA FACEBOOK/IG</h3><div class="para">Bloquea FB, IG y Messenger en todo el WiFi. Nadie entra a FB.</div><div class="uso">👉 ÚSALO SI: Quieres dejar Facebook.</div><div class="dns">no-facebook.ahadns.net</div><button class="btn" onclick="navigator.clipboard.writeText('no-facebook.ahadns.net');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-sec">ANTI-HACKER</span><h3>🛡️ ANTI-HACKER</h3><div class="para">Bloquea páginas clonadas de bancos, Mercado Libre falso que roba contraseñas.</div><div class="uso">👉 ÚSALO SI: Te llegan links raros por Whats.</div><div class="dns">dns.quad9.net</div><button class="btn" onclick="navigator.clipboard.writeText('dns.quad9.net');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-sec">ANTIVIRUS</span><h3>🛡️ SOLO ANTIVIRUS</h3><div class="para">Solo bloquea virus y malware. No quita ads ni porno, navegación normal segura.</div><div class="uso">👉 ÚSALO SI: Solo protección virus.</div><div class="dns">security.cloudflare-dns.com</div><button class="btn" onclick="navigator.clipboard.writeText('security.cloudflare-dns.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-sec">MAX SEG</span><h3>🚨 SEGURIDAD MÁXIMA</h3><div class="para">Versión agresiva de Quad9. Bloquea hasta lo sospechoso, más seguro pero bloquea más.</div><div class="uso">👉 ÚSALO SI: Quieres máxima seguridad.</div><div class="dns">dns9.quad9.net</div><button class="btn" onclick="navigator.clipboard.writeText('dns9.quad9.net');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-sec">SEG RÁPIDA</span><h3>⚡ SEGURIDAD RÁPIDA</h3><div class="para">Seguridad + velocidad. Protege contra virus pero es rápido.</div><div class="uso">👉 ÚSALO SI: Quieres seguro y rápido.</div><div class="dns">dns11.quad9.net</div><button class="btn" onclick="navigator.clipboard.writeText('dns11.quad9.net');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-sec">ALEMANIA</span><h3>🇩🇪 PRIVADO EU</h3><div class="para">Servidor en Alemania, sin guardar logs. Ley de privacidad Europea muy estricta.</div><div class="uso">👉 ÚSALO SI: Quieres leyes de Europa.</div><div class="dns">dns3.digitalcourage.de</div><button class="btn" onclick="navigator.clipboard.writeText('dns3.digitalcourage.de');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-sec">SUIZA</span><h3>👁️ 100% ANÓNIMO</h3><div class="para">Suiza, no guarda nada. Nadie sabe ni Telmex ni Google que visitaste. 100% anónimo.</div><div class="uso">👉 ÚSALO SI: Nadie debe saber que ves.</div><div class="dns">dns.mullvad.net</div><button class="btn" onclick="navigator.clipboard.writeText('dns.mullvad.net');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-block">APPLE</span><h3>📵 BLOQUEA RASTREO APPLE</h3><div class="para">Bloquea rastreo de Apple, iCloud y apps que espían en Android/iPhone.</div><div class="uso">👉 ÚSALO SI: iPhone te espía mucho.</div><div class="dns">no-apple.ahadns.net</div><button class="btn" onclick="navigator.clipboard.writeText('no-apple.ahadns.net');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-game">GAMING</span><h3>⚡ GAMING PING BAJO</h3><div class="para">El más rápido del mundo Cloudflare. Baja ping Free Fire, COD, Roblox. Matamoros-Texas.</div><div class="uso">👉 ÚSALO SI: Juegas y quieres menos lag.</div><div class="dns">one.one.one.one</div><button class="btn" onclick="navigator.clipboard.writeText('one.one.one.one');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-game">GOOGLE</span><h3>🌐 DESBLOQUEA TODO</h3><div class="para">Abre páginas que Telmex, Telcel o WiFi escuela bloquea. Si no te deja entrar, este la abre.</div><div class="uso">👉 ÚSALO SI: Telmex te bloquea páginas.</div><div class="dns">dns.google</div><button class="btn" onclick="navigator.clipboard.writeText('dns.google');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-game">CONTROL</span><h3>🎛️ TÚ ELIGES HORARIOS</h3><div class="para">Creas cuenta y bloqueas TikTok de 8pm a 6am, porno solo de noche, etc. Configurable.</div><div class="uso">👉 ÚSALO SI: Quieres controlar por horarios.</div><div class="dns">dns.nextdns.io</div><button class="btn" onclick="navigator.clipboard.writeText('dns.nextdns.io');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-game">USA</span><h3>🇺🇸 USA NETFLIX</h3><div class="para">USA muy estable para Netflix, Disney+, Max sin que se trabe. Quita error proxy.</div><div class="uso">👉 ÚSALO SI: Netflix se traba.</div><div class="dns">dns.aaasdns.com</div><button class="btn" onclick="navigator.clipboard.writeText('dns.aaasdns.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-game">ANTI-CENSURA</span><h3>🧅 ANTI-CENSURA MX</h3><div class="para">Abre todo en México, OpenDNS. Si gobierno o Telmex censura, este lo abre.</div><div class="uso">👉 ÚSALO SI: No te abre una página en México.</div><div class="dns">dns.opendns.com</div><button class="btn" onclick="navigator.clipboard.writeText('dns.opendns.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
-<div class="card"><span class="tag tag-game">JAPÓN</span><h3>🇯🇵 JAPÓN RÁPIDO</h3><div class="para">Servidores en Japón, bueno para juegos asiáticos y anime sin lag.</div><div class="uso">👉 ÚSALO SI: Juegas juegos de Asia.</div><div class="dns">jp.tiar.app</div><button class="btn" onclick="navigator.clipboard.writeText('jp.tiar.app');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-ads">SIN ADS</span><h3>🚫 SIN ANUNCIOS</h3><div class="para">Quita anuncios de apps, juegos y Chrome. Sin ads de 30 seg en YouTube.</div><div class="uso">👉 Te hartan los anuncios.</div><div class="dns">dns.adguard-dns.com</div><button class="btn" onclick="copiar('dns.adguard-dns.com',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-ads">ANTI-RASTREO</span><h3>🚫+🕵️ SIN RASTREO</h3><div class="para">Bloquea ads + evita que FB y Google te espíen.</div><div class="uso">👉 No quieres que te espíen.</div><div class="dns">p2.freedns.controld.com</div><button class="btn" onclick="copiar('p2.freedns.controld.com',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-ads">MÓVIL</span><h3>📱 AHORRA DATOS</h3><div class="para">Versión ligera para celular. Menos pila y datos.</div><div class="uso">👉 Tienes pocos datos.</div><div class="dns">dns.mobile.adguard.com</div><button class="btn" onclick="copiar('dns.mobile.adguard.com',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-ads">YOUTUBE</span><h3>📺 YT SIN ANUNCIOS TV</h3><div class="para">Quita anuncios en Smart TV y YouTube app.</div><div class="uso">👉 Ves YouTube en tele.</div><div class="dns">dns.adguard.com</div><button class="btn" onclick="copiar('dns.adguard.com',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-block">NO GOOGLE</span><h3>🚫 BLOQUEA GOOGLE ADS</h3><div class="para">Bloquea todo rastro de Google Ads.</div><div class="uso">👉 Google te sigue.</div><div class="dns">no-google.ahadns.net</div><button class="btn" onclick="copiar('no-google.ahadns.net',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">GAMER ADS</span><h3>🎮 GAMER SIN ADS</h3><div class="para">Quita ads sin subir ping. Sin lag.</div><div class="uso">👉 Juegas sin ads ni lag.</div><div class="dns">p1.freedns.controld.com</div><button class="btn" onclick="copiar('p1.freedns.controld.com',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-fam">FAMILIA</span><h3>🔞 BLOQUEA PORNO</h3><div class="para">Bloquea porno XXX y YouTube modo niños.</div><div class="uso">👉 Prestas cel a niños.</div><div class="dns">family.cloudflare-dns.com</div><button class="btn" onclick="copiar('family.cloudflare-dns.com',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-fam">TODO EN 1</span><h3>🔥 FAMILIA+ADS+VIRUS</h3><div class="para">El más completo: porno + ads + virus 3 en 1.</div><div class="uso">👉 Uno que haga todo.</div><div class="dns">family.adguard-dns.com</div><button class="btn" onclick="copiar('family.adguard-dns.com',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-fam">EXTREMO</span><h3>👶 PROTECCIÓN EXTREMA</h3><div class="para">No deja usar VPN para saltárselo. Escuelas USA.</div><div class="uso">👉 Niños que saben de VPN.</div><div class="dns">family-filter-dns.cleanbrowsing.org</div><button class="btn" onclick="copiar('family-filter-dns.cleanbrowsing.org',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-fam">APUESTAS</span><h3>🎰 PORNO+APUESTAS</h3><div class="para">Bloquea porno + casinos online.</div><div class="uso">👉 Bloquear apuestas.</div><div class="dns">adult-filter-dns.cleanbrowsing.org</div><button class="btn" onclick="copiar('adult-filter-dns.cleanbrowsing.org',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-block">TIKTOK</span><h3>📵 BLOQUEA TIKTOK</h3><div class="para">Bloquea TikTok en todo el WiFi.</div><div class="uso">👉 Hijos no dejan TikTok.</div><div class="dns">no-tiktok.ahadns.net</div><button class="btn" onclick="copiar('no-tiktok.ahadns.net',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-block">FACEBOOK</span><h3>📵 BLOQUEA FACEBOOK/IG</h3><div class="para">Bloquea FB, IG y Messenger en WiFi.</div><div class="uso">👉 Dejar Facebook.</div><div class="dns">no-facebook.ahadns.net</div><button class="btn" onclick="copiar('no-facebook.ahadns.net',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-sec">ANTI-HACKER</span><h3>🛡️ ANTI-HACKER</h3><div class="para">Bloquea páginas clonadas de bancos.</div><div class="uso">👉 Te llegan links raros.</div><div class="dns">dns.quad9.net</div><button class="btn" onclick="copiar('dns.quad9.net',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-sec">ANTIVIRUS</span><h3>🛡️ SOLO ANTIVIRUS</h3><div class="para">Solo bloquea virus y malware.</div><div class="uso">👉 Solo protección virus.</div><div class="dns">security.cloudflare-dns.com</div><button class="btn" onclick="copiar('security.cloudflare-dns.com',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-sec">MAX SEG</span><h3>🚨 SEGURIDAD MÁXIMA</h3><div class="para">Versión agresiva de Quad9, más seguro.</div><div class="uso">👉 Máxima seguridad.</div><div class="dns">dns9.quad9.net</div><button class="btn" onclick="copiar('dns9.quad9.net',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-sec">SEG RÁPIDA</span><h3>⚡ SEGURIDAD RÁPIDA</h3><div class="para">Seguridad + velocidad.</div><div class="uso">👉 Seguro y rápido.</div><div class="dns">dns11.quad9.net</div><button class="btn" onclick="copiar('dns11.quad9.net',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-sec">ALEMANIA</span><h3>🇩🇪 PRIVADO EU</h3><div class="para">Alemania, sin logs. Ley Europea.</div><div class="uso">👉 Leyes de Europa.</div><div class="dns">dns3.digitalcourage.de</div><button class="btn" onclick="copiar('dns3.digitalcourage.de',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-sec">SUIZA</span><h3>👁️ 100% ANÓNIMO</h3><div class="para">Suiza, no guarda nada. 100% anónimo.</div><div class="uso">👉 Nadie debe saber.</div><div class="dns">dns.mullvad.net</div><button class="btn" onclick="copiar('dns.mullvad.net',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-block">APPLE</span><h3>📵 BLOQUEA RASTREO APPLE</h3><div class="para">Bloquea rastreo de Apple, iCloud.</div><div class="uso">👉 iPhone espía mucho.</div><div class="dns">no-apple.ahadns.net</div><button class="btn" onclick="copiar('no-apple.ahadns.net',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">GAMING</span><h3>⚡ GAMING PING BAJO</h3><div class="para">Cloudflare, baja ping Free Fire, COD, Roblox.</div><div class="uso">👉 Menos lag.</div><div class="dns">one.one.one.one</div><button class="btn" onclick="copiar('one.one.one.one',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">GOOGLE</span><h3>🌐 DESBLOQUEA TODO</h3><div class="para">Abre páginas que Telmex bloquea.</div><div class="uso">👉 Telmex bloquea páginas.</div><div class="dns">dns.google</div><button class="btn" onclick="copiar('dns.google',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">CONTROL</span><h3>🎛️ TÚ ELIGES HORARIOS</h3><div class="para">Bloqueas TikTok de 8pm a 6am, configurable.</div><div class="uso">👉 Control por horarios.</div><div class="dns">dns.nextdns.io</div><button class="btn" onclick="copiar('dns.nextdns.io',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">USA</span><h3>🇺🇸 USA NETFLIX</h3><div class="para">USA estable para Netflix, Disney+.</div><div class="uso">👉 Netflix se traba.</div><div class="dns">dns.aaasdns.com</div><button class="btn" onclick="copiar('dns.aaasdns.com',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">ANTI-CENSURA</span><h3>🧅 ANTI-CENSURA MX</h3><div class="para">Abre todo en México, OpenDNS.</div><div class="uso">👉 No abre página en MX.</div><div class="dns">dns.opendns.com</div><button class="btn" onclick="copiar('dns.opendns.com',this)">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">JAPÓN</span><h3>🇯🇵 JAPÓN RÁPIDO</h3><div class="para">Japón, juegos asiáticos y anime sin lag.</div><div class="uso">👉 Juegos de Asia.</div><div class="dns">jp.tiar.app</div><button class="btn" onclick="copiar('jp.tiar.app',this)">COPIAR</button></div>
 </div>
-<footer style="text-align:center;padding:30px;opacity:.4;border-top:1px solid rgba(0,255,136,.15);margin-top:40px">ANONIMO | 25 DNS EXPLICADOS | http://hanzx-gaming.github.io/-/ | Instrucciones: Ajustes > DNS Privado > Pega DNS</footer>
+<div class="social-container">
+<div class="social-title">🔰 SIGUE AL CREADOR OFICIAL</div>
+<a href="https://whatsapp.com/channel/0029VbDbQ5YISTkTelvtQF1j" target="_blank" class="social-btn whatsapp"><i class="fab fa-whatsapp"></i> CANAL DE WHATSAPP OFICIAL</a>
+<a href="https://www.tiktok.com/@Jxsusgtz_30" target="_blank" class="social-btn tiktok"><i class="fab fa-tiktok"></i> TIKTOK: Jxsusgtz_30</a>
+<a href="https://www.instagram.com/Jxsusgutierrez7" target="_blank" class="social-btn instagram"><i class="fab fa-instagram"></i> INSTAGRAM: Jxsusgutierrez7</a>
+</div>
+<div id="modal" onclick="this.classList.remove('show')">
+<div class="modal-box" onclick="event.stopPropagation()">
+<h3 style="text-align:center;color:#00ff88">✅ DNS COPIADO</h3>
+<p id="dns-copiado" style="text-align:center;margin:10px 0;font-weight:900;color:#00ff88"></p>
+<div style="font-weight:900;color:#fff;margin:10px 0">📱 ANDROID:</div>
+<div class="paso"><b>1.</b> Ajustes > Conexiones > Más ajustes > <b>DNS Privado</b></div>
+<div class="paso"><b>2.</b> Selecciona <b>Nombre del host del proveedor</b> y PEGA</div>
+<div class="paso"><b>3.</b> Guardar</div>
+<div style="font-weight:900;color:#fff;margin:10px 0">🍎 iPHONE:</div>
+<div class="paso"><b>1.</b> Ajustes > General > VPN y DNS > DNS > Añadir DNS</div>
+<div class="paso"><b>2.</b> PEGA el DNS copiado</div>
+<div class="paso"><b>3.</b> O usa app NextDNS / 1.1.1.1 de App Store</div>
+<button class="close" onclick="document.getElementById('modal').classList.remove('show')">ENTENDIDO ✅</button>
+</div>
+</div>
+<footer style="text-align:center;padding:30px;opacity:.4;border-top:1px solid rgba(0,255,136,.15);margin-top:40px">ANONIMO | 25 DNS | http://hanzx-gaming.github.io</footer>
+<script>
+function copiar(text, btn){
+ http://navigator.clipboard.writeText(text).then(()=>{
+   http://btn.innerText='✅ COPIADO';
+   http://document.getElementById('dns-copiado').innerText=text;
+   http://document.getElementById('modal').classList.add('show');
+   setTimeout(()=>{btn.innerText='COPIAR'},2000);
+ });
+}
+</script>
 </body>
-  </html>
+                                                                                                                                                                                                                                           </html>
