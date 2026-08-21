@@ -1,107 +1,74 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SENSI HANZX - DNS PRIVADOS</title>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap');
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Orbitron', sans-serif; background: #0a0a0f; color: #fff; overflow-x: hidden; background-image: linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px); background-size: 50px 50px; }
-        .particle { position: fixed; width: 2px; height: 2px; background: #00ff88; border-radius: 50%; animation: float 8s infinite; z-index: 0; opacity: 0.4; }
-        @keyframes float { 0%, 100% { transform: translateY(0) translateX(0); opacity: 0; } 50% { opacity: 0.6; } 100% { transform: translateY(-100vh) translateX(30px); opacity: 0; } }
-        .top-bar { border-bottom: 1px solid rgba(0,255,136,0.2); background: rgba(10,10,15,0.8); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; }
-        .header-container { max-width: 1200px; margin: auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
-        .logo { display: flex; align-items: center; gap: 8px; font-size: 1.2rem; font-weight: 900; }
-        .logo i { color: #00ff88; }
-        .glow-text { color: #00ff88; text-shadow: 0 0 15px rgba(0,255,136,0.8), 0 0 30px rgba(0,255,136,0.4); }
-        .hero { position: relative; z-index: 1; max-width: 800px; margin: auto; padding: 40px 20px 60px; text-align: center; }
-        .badge-online { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 50px; border: 1px solid rgba(0,255,136,0.3); background: rgba(0,0,0,0.4); font-size: 0.75rem; font-weight: bold; margin-bottom: 40px; }
-        .badge-online .dot { width: 8px; height: 8px; background: #00ff88; border-radius: 50%; animation: pulse 2s infinite; }
-        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-        .hero h1 { font-size: 4rem; font-weight: 900; margin-bottom: 16px; }
-        .hero .subtitulo { color: rgba(255,255,255,0.6); margin-bottom: 30px; font-size: 1rem; }
-        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 400px; margin: 0 auto 24px; }
-        .stat-box { border: 1px solid rgba(0,255,136,0.3); border-radius: 16px; background: rgba(0,0,0,0.4); backdrop-filter: blur(5px); padding: 16px; display: flex; align-items: center; justify-content: center; gap: 12px; }
-        .stat-box i { color: #00ff88; width: 20px; height: 20px; }
-        .stat-box .num { font-size: 1.5rem; font-weight: bold; color: #00ff88; }
-        .stat-box .label { font-size: 0.75rem; color: rgba(255,255,255,0.5); }
-        .section { padding: 60px 20px; max-width: 1200px; margin: auto; position: relative; z-index: 1; }
-        .section-header { text-align: center; margin-bottom: 40px; }
-        .badge-section { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 50px; border: 1px solid rgba(0,255,136,0.3); background: rgba(0,0,0,0.4); font-size: 0.75rem; font-weight: bold; margin-bottom: 16px; }
-        .section h2 { font-size: 2.5rem; font-weight: 900; }
-        .section h2 .highlight { color: #00ff88; }
-        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
-        .product-card { border: 1px solid rgba(0,255,136,0.3); border-radius: 20px; background: rgba(0,0,0,0.4); backdrop-filter: blur(10px); padding: 24px; position: relative; transition: 0.3s; }
-        .product-card:hover { border-color: rgba(0,255,136,0.6); box-shadow: 0 0 30px rgba(0,255,136,0.2); }
-        .product-badge { position: absolute; top: 12px; right: 12px; padding: 4px 12px; border-radius: 50px; font-size: 0.7rem; font-weight: bold; background: #00ff88; color: #0a0a0f; }
-        .product-icon { width: 100%; height: 80px; background: rgba(0,0,0,0.3); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
-        .product-icon i { color: #00ff88; width: 40px; height: 40px; }
-        .product-title { font-size: 1.1rem; font-weight: bold; margin-bottom: 8px; }
-        .product-desc { font-size: 0.82rem; color: rgba(255,255,255,0.6); margin-bottom: 14px; line-height: 1.4; min-height: 36px; }
-        .dns-box { background: #111; border: 1px dashed rgba(0,255,136,0.5); border-radius: 10px; padding: 12px; text-align: center; margin-bottom: 14px; }
-        .dns-text { color: #00ff88; font-size: 0.85rem; font-weight: bold; word-break: break-all; }
-        .btn-comprar { width: 100%; background: #00ff88; color: #0a0a0f; font-weight: bold; padding: 14px; border-radius: 12px; border: none; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font-family: 'Orbitron'; }
-        .btn-comprar:hover { transform: scale(1.03); }
-        footer { border-top: 1px solid rgba(0,255,136,0.2); background: rgba(10,10,15,0.8); padding: 30px 20px; margin-top: 60px; text-align: center; }
-        @media(max-width: 768px) { .hero h1 { font-size: 2.8rem; } .products-grid { grid-template-columns: 1fr; } }
-    </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ANONIMO - 25 DNS EXPLICADOS</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Orbitron',sans-serif;background:#050508;color:#fff}
+.top{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.92);border-bottom:1px solid rgba(0,255,136,.25);padding:12px 20px;display:flex;align-items:center;gap:12px}
+.top img{width:44px;height:44px;border-radius:50%;border:2px solid #00ff88}
+.hero{text-align:center;padding:40px 20px 10px}
+.hero img{width:230px;height:230px;border-radius:50%;border:3px solid #00ff88;box-shadow:0 0 30px #00ff88;object-fit:cover}
+.grid{max-width:1300px;margin:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.card{background:#111;border:1px solid rgba(0,255,136,.2);border-radius:16px;padding:20px;transition:.3s}
+.card:hover{border-color:#00ff88;transform:translateY(-4px)}
+.card h3{font-size:.95rem;margin:8px 0}
+.para{font-size:.76rem;color:#b0ffcb;line-height:1.4;margin:8px 0;min-height:48px}
+.uso{font-size:.66rem;color:rgba(255,255,255,.5);background:rgba(255,255,255,.06);padding:8px 10px;border-radius:8px;margin-bottom:10px}
+.dns{background:#000;border:1px dashed #00ff88;border-radius:8px;padding:10px;text-align:center;color:#00ff88;font-weight:900;font-size:.78rem;margin:10px 0;word-break:break-all}
+.btn{width:100%;background:linear-gradient(90deg,#00ff88,#fff,#ff2a2a);color:#000;border:none;border-radius:10px;padding:12px;font-weight:900;cursor:pointer;font-family:'Orbitron'}
+.tag{font-size:.6rem;padding:3px 10px;border-radius:20px;font-weight:900;display:inline-block}
+.tag-ads{background:#00ff88;color:#000}.tag-fam{background:#fff;color:#000}.tag-sec{background:#ff2a2a;color:#fff}.tag-game{background:#00bfff;color:#000}.tag-block{background:#ff00ff;color:#fff}
+</style>
 </head>
 <body>
-    <div id="particles"></div>
-    <div class="top-bar"><div class="header-container"><div class="logo"><i data-lucide="crown"></i><span><span class="glow-text">SENSI</span> HANZX</span></div></div></div>
-    
-    <div class="hero">
-        <div class="badge-online"><div class="dot"></div><span>15 DNS DIFERENTES - ONLINE</span></div>
-        <h1><span class="glow-text">DNS</span> PRIVADOS</h1>
-        <p class="subtitulo">👑 15 USOS DIFERENTES 👑<br>Copia 1 y pégalo en Ajustes > DNS Privado</p>
-        <div class="stats-grid"><div class="stat-box"><i data-lucide="shield"></i><div><p class="num">15</p><p class="label">DNS Únicos</p></div></div><div class="stat-box"><i data-lucide="zap"></i><div><p class="num">100%</p><p class="label">Gratis</p></div></div></div>
-    </div>
-    
-    <div class="section" id="productos">
-        <div class="section-header"><div class="badge-section"><i data-lucide="shield"></i><span>CATÁLOGO DNS</span></div><h2>DNS <span class="highlight">PRIVADOS</span></h2></div>
-        
-        <div class="products-grid">
+<div class="top">
+<img src="https://scontent.xx.fbcdn.net/v/t58.90637-1/726458827_1083419884085391_90079856685723084_n.webp?_nc_ht=scontent.xx.fbcdn.net&_nc_cat=103&_nc_ohc=j2Z7R9HmCZQQ7kNvwFA5JZG&sdl=0&ccb=14-4&oh=00_AQFwCMBDlwQWoYlM4n-hG4p0S9eOMeTSbNWUt0pcJCBkBA&oe=6A89CC50&_nc_sid=a21977">
+<div style="font-weight:900"><span style="color:#00ff88">AN</span><span style="color:#fff">ONI</span><span style="color:#ff2a2a">MO</span> | 25 DNS</div>
+</div>
+<div class="hero">
+<img src="https://scontent.xx.fbcdn.net/v/t58.90637-1/726458827_1083419884085391_90079856685723084_n.webp?_nc_ht=scontent.xx.fbcdn.net&_nc_cat=103&_nc_ohc=j2Z7R9HmCZQQ7kNvwFA5JZG&sdl=0&ccb=14-4&oh=00_AQFwCMBDlwQWoYlM4n-hG4p0S9eOMeTSbNWUt0pcJCBkBA&oe=6A89CC50&_nc_sid=a21977">
+<h1 style="font-size:3.5rem;margin:15px 0"><span style="color:#00ff88">AN</span><span style="color:#fff">ONI</span><span style="color:#ff2a2a">MO</span></h1>
+<p style="opacity:.6">25 DNS - Cada uno sirve para algo diferente</p>
+</div>
 
-            <div class="product-card"><span class="product-badge">SIN ADS</span><div class="product-icon"><i data-lucide="shield-off"></i></div><h3 class="product-title">🚫 SIN ANUNCIOS</h3><p class="product-desc">Quita anuncios en apps, juegos y Chrome.</p><div class="dns-box"><span class="dns-text">dns.adguard-dns.com</span></div><button class="btn-comprar" onclick="navigator.clipboard.writeText('dns.adguard-dns.com');this.innerText='✅ COPIADO'">COPIAR DNS</button></div>
+<div class="grid">
+<!-- 1-6 SIN ADS -->
+<div class="card"><span class="tag tag-ads">SIN ADS</span><h3>🚫 SIN ANUNCIOS</h3><div class="para">Quita anuncios de apps, juegos y Chrome. Ya no ves anuncios de 30 seg en YouTube y juegos.</div><div class="uso">👉 ÚSALO SI: Te hartan los anuncios.</div><div class="dns">dns.adguard-dns.com</div><button class="btn" onclick="navigator.clipboard.writeText('dns.adguard-dns.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-ads">ANTI-RASTREO</span><h3>🚫+🕵️ SIN RASTREO</h3><div class="para">Bloquea ads + evita que FB y Google te espíen. Más privado, no saben que ves.</div><div class="uso">👉 ÚSALO SI: No quieres que te espíen.</div><div class="dns">p2.freedns.controld.com</div><button class="btn" onclick="navigator.clipboard.writeText('p2.freedns.controld.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-ads">MÓVIL</span><h3>📱 AHORRA DATOS</h3><div class="para">Versión ligera para celular. Gasta menos pila y datos Telcel/AT&T pero sin ads.</div><div class="uso">👉 ÚSALO SI: Tienes pocos datos.</div><div class="dns">dns.mobile.adguard.com</div><button class="btn" onclick="navigator.clipboard.writeText('dns.mobile.adguard.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-ads">YOUTUBE</span><h3>📺 YT SIN ANUNCIOS TV</h3><div class="para">Quita anuncios en Smart TV y YouTube app. Especial para tele.</div><div class="uso">👉 ÚSALO SI: Ves YouTube en tele y salen ads.</div><div class="dns">dns.adguard.com</div><button class="btn" onclick="navigator.clipboard.writeText('dns.adguard.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-ads">NO GOOGLE</span><h3>🚫 BLOQUEA GOOGLE ADS</h3><div class="para">Bloquea todo rastro de Google Ads y seguimiento de Google. Navegación limpia.</div><div class="uso">👉 ÚSALO SI: Google te sigue a todos lados.</div><div class="dns">no-google.ahadns.net</div><button class="btn" onclick="navigator.clipboard.writeText('no-google.ahadns.net');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-ads">GAMER ADS</span><h3>🎮 GAMER SIN ADS</h3><div class="para">Quita ads pero sin subir ping. Para jugar sin anuncios sin lag.</div><div class="uso">👉 ÚSALO SI: Juegas y quieres sin ads ni lag.</div><div class="dns">p1.freedns.controld.com</div><button class="btn" onclick="navigator.clipboard.writeText('p1.freedns.controld.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
 
-            <div class="product-card"><span class="product-badge">ANTI-TRACK</span><div class="product-icon"><i data-lucide="eye-off"></i></div><h3 class="product-title">🚫+🕵️ SIN ADS + RASTREO</h3><p class="product-desc">Bloquea anuncios y que te rastreen.</p><div class="dns-box"><span class="dns-text">p2.freedns.controld.com</span></div><button class="btn-comprar" onclick="navigator.clipboard.writeText('p2.freedns.controld.com');this.innerText='✅ COPIADO'">COPIAR DNS</button></div>
+<!-- 7-12 FAMILIA -->
+<div class="card"><span class="tag tag-fam">FAMILIA</span><h3>🔞 BLOQUEA PORNO</h3><div class="para">Bloquea páginas porno XXX y pone YouTube en modo niños seguro.</div><div class="uso">👉 ÚSALO SI: Prestas cel a niños.</div><div class="dns">family.cloudflare-dns.com</div><button class="btn" onclick="navigator.clipboard.writeText('family.cloudflare-dns.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-fam">TODO EN 1</span><h3>🔥 FAMILIA+ADS+VIRUS</h3><div class="para">El más completo: bloquea porno + ads + virus. 3 en 1, el más usado.</div><div class="uso">👉 ÚSALO SI: Quieres uno que haga todo.</div><div class="dns">family.adguard-dns.com</div><button class="btn" onclick="navigator.clipboard.writeText('family.adguard-dns.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-fam">EXTREMO</span><h3>👶 PROTECCIÓN EXTREMA</h3><div class="para">No deja usar VPN para saltárselo. Ni con trucos los niños pueden ver porno. Escuelas USA.</div><div class="uso">👉 ÚSALO SI: Niños que saben de VPN.</div><div class="dns">family-filter-dns.cleanbrowsing.org</div><button class="btn" onclick="navigator.clipboard.writeText('family-filter-dns.cleanbrowsing.org');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-fam">APUESTAS</span><h3>🎰 PORNO+APUESTAS</h3><div class="para">Bloquea porno + casinos online + apuestas. Para adicción.</div><div class="uso">👉 ÚSALO SI: Quieres bloquear apuestas.</div><div class="dns">adult-filter-dns.cleanbrowsing.org</div><button class="btn" onclick="navigator.clipboard.writeText('adult-filter-dns.cleanbrowsing.org');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-block">TIKTOK</span><h3>📵 BLOQUEA TIKTOK</h3><div class="para">Bloquea TikTok en todo el WiFi de tu casa si lo pones en el módem.</div><div class="uso">👉 ÚSALO SI: Hijos no dejan TikTok.</div><div class="dns">no-tiktok.ahadns.net</div><button class="btn" onclick="navigator.clipboard.writeText('no-tiktok.ahadns.net');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-block">FACEBOOK</span><h3>📵 BLOQUEA FACEBOOK/IG</h3><div class="para">Bloquea FB, IG y Messenger en todo el WiFi. Nadie entra a FB.</div><div class="uso">👉 ÚSALO SI: Quieres dejar Facebook.</div><div class="dns">no-facebook.ahadns.net</div><button class="btn" onclick="navigator.clipboard.writeText('no-facebook.ahadns.net');this.innerText='✅ COPIADO'">COPIAR</button></div>
 
-            <div class="product-card"><span class="product-badge">FAMILIA</span><div class="product-icon"><i data-lucide="baby"></i></div><h3 class="product-title">🔞 SIN PORNO</h3><p class="product-desc">Bloquea porno + YouTube seguro niños.</p><div class="dns-box"><span class="dns-text">family.cloudflare-dns.com</span></div><button class="btn-comprar" onclick="navigator.clipboard.writeText('family.cloudflare-dns.com');this.innerText='✅ COPIADO'">COPIAR DNS</button></div>
+<!-- 13-19 SEGURIDAD -->
+<div class="card"><span class="tag tag-sec">ANTI-HACKER</span><h3>🛡️ ANTI-HACKER</h3><div class="para">Bloquea páginas clonadas de bancos, Mercado Libre falso que roba contraseñas.</div><div class="uso">👉 ÚSALO SI: Te llegan links raros por Whats.</div><div class="dns">dns.quad9.net</div><button class="btn" onclick="navigator.clipboard.writeText('dns.quad9.net');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-sec">ANTIVIRUS</span><h3>🛡️ SOLO ANTIVIRUS</h3><div class="para">Solo bloquea virus y malware. No quita ads ni porno, navegación normal segura.</div><div class="uso">👉 ÚSALO SI: Solo protección virus.</div><div class="dns">security.cloudflare-dns.com</div><button class="btn" onclick="navigator.clipboard.writeText('security.cloudflare-dns.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-sec">MAX SEG</span><h3>🚨 SEGURIDAD MÁXIMA</h3><div class="para">Versión agresiva de Quad9. Bloquea hasta lo sospechoso, más seguro pero bloquea más.</div><div class="uso">👉 ÚSALO SI: Quieres máxima seguridad.</div><div class="dns">dns9.quad9.net</div><button class="btn" onclick="navigator.clipboard.writeText('dns9.quad9.net');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-sec">SEG RÁPIDA</span><h3>⚡ SEGURIDAD RÁPIDA</h3><div class="para">Seguridad + velocidad. Protege contra virus pero es rápido.</div><div class="uso">👉 ÚSALO SI: Quieres seguro y rápido.</div><div class="dns">dns11.quad9.net</div><button class="btn" onclick="navigator.clipboard.writeText('dns11.quad9.net');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-sec">ALEMANIA</span><h3>🇩🇪 PRIVADO EU</h3><div class="para">Servidor en Alemania, sin guardar logs. Ley de privacidad Europea muy estricta.</div><div class="uso">👉 ÚSALO SI: Quieres leyes de Europa.</div><div class="dns">dns3.digitalcourage.de</div><button class="btn" onclick="navigator.clipboard.writeText('dns3.digitalcourage.de');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-sec">SUIZA</span><h3>👁️ 100% ANÓNIMO</h3><div class="para">Suiza, no guarda nada. Nadie sabe ni Telmex ni Google que visitaste. 100% anónimo.</div><div class="uso">👉 ÚSALO SI: Nadie debe saber que ves.</div><div class="dns">dns.mullvad.net</div><button class="btn" onclick="navigator.clipboard.writeText('dns.mullvad.net');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-sec">APPLE</span><h3>📵 BLOQUEA RASTREO APPLE</h3><div class="para">Bloquea rastreo de Apple, iCloud y apps que espían en Android/iPhone.</div><div class="uso">👉 ÚSALO SI: iPhone te espía mucho.</div><div class="dns">no-apple.ahadns.net</div><button class="btn" onclick="navigator.clipboard.writeText('no-apple.ahadns.net');this.innerText='✅ COPIADO'">COPIAR</button></div>
 
-            <div class="product-card"><span class="product-badge">PREMIUM</span><div class="product-icon"><i data-lucide="crown"></i></div><h3 class="product-title">🔥 TODO EN UNO</h3><p class="product-desc">Porno + anuncios + virus en uno solo.</p><div class="dns-box"><span class="dns-text">family.adguard-dns.com</span></div><button class="btn-comprar" onclick="navigator.clipboard.writeText('family.adguard-dns.com');this.innerText='✅ COPIADO'">COPIAR DNS</button></div>
+<!-- 20-25 GAMING/DESBLOQUEO -->
+<div class="card"><span class="tag tag-game">GAMING</span><h3>⚡ GAMING PING BAJO</h3><div class="para">El más rápido del mundo Cloudflare. Baja ping Free Fire, COD, Roblox. Matamoros-Texas.</div><div class="uso">👉 ÚSALO SI: Juegas y quieres menos lag.</div><div class="dns">one.one.one.one</div><button class="btn" onclick="navigator.clipboard.writeText('one.one.one.one');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">GOOGLE</span><h3>🌐 DESBLOQUEA TODO</h3><div class="para">Abre páginas que Telmex, Telcel o WiFi escuela bloquea. Si no te deja entrar, este la abre.</div><div class="uso">👉 ÚSALO SI: Telmex te bloquea páginas.</div><div class="dns">dns.google</div><button class="btn" onclick="navigator.clipboard.writeText('dns.google');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">CONTROL</span><h3>🎛️ TÚ ELIGES HORARIOS</h3><div class="para">Creas cuenta y bloqueas TikTok de 8pm a 6am, porno solo de noche, etc. Configurable.</div><div class="uso">👉 ÚSALO SI: Quieres controlar por horarios.</div><div class="dns">dns.nextdns.io</div><button class="btn" onclick="navigator.clipboard.writeText('dns.nextdns.io');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">USA</span><h3>🇺🇸 USA NETFLIX</h3><div class="para">USA muy estable para Netflix, Disney+, Max sin que se trabe. Quita error proxy.</div><div class="uso">👉 ÚSALO SI: Netflix se traba.</div><div class="dns">dns.aaasdns.com</div><button class="btn" onclick="navigator.clipboard.writeText('dns.aaasdns.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">ANTI-CENSURA</span><h3>🧅 ANTI-CENSURA MX</h3><div class="para">Abre todo en México, OpenDNS. Si gobierno o Telmex censura, este lo abre.</div><div class="uso">👉 ÚSALO SI: No te abre una página en México.</div><div class="dns">dns.opendns.com</div><button class="btn" onclick="navigator.clipboard.writeText('dns.opendns.com');this.innerText='✅ COPIADO'">COPIAR</button></div>
+<div class="card"><span class="tag tag-game">JAPÓN</span><h3>🇯🇵 JAPÓN RÁPIDO</h3><div class="para">Servidores en Japón, bueno para juegos asiáticos y anime sin lag.</div><div class="uso">👉 ÚSALO SI: Juegas juegos de Asia.</div><div class="dns">jp.tiar.app</div><button class="btn" onclick="navigator.clipboard.writeText('jp.tiar.app');this.innerText='✅ COPIADO'">COPIAR</button></div>
 
-            <div class="product-card"><span class="product-badge">SEGURIDAD</span><div class="product-icon"><i data-lucide="shield-check"></i></div><h3 class="product-title">🛡️ ANTI-HACKER QUAD9</h3><p class="product-desc">Bloquea estafas y páginas clonadas.</p><div class="dns-box"><span class="dns-text">dns.quad9.net</span></div><button class="btn-comprar" onclick="navigator.clipboard.writeText('dns.quad9.net');this.innerText='✅ COPIADO'">COPIAR DNS</button></div>
-
-            <div class="product-card"><span class="product-badge">SEGURIDAD</span><div class="product-icon"><i data-lucide="bug-off"></i></div><h3 class="product-title">🛡️ ANTI-VIRUS</h3><p class="product-desc">Solo bloquea virus, no porno ni ads.</p><div class="dns-box"><span class="dns-text">security.cloudflare-dns.com</span></div><button class="btn-comprar" onclick="navigator.clipboard.writeText('security.cloudflare-dns.com');this.innerText='✅ COPIADO'">COPIAR DNS</button></div>
-
-            <div class="product-card"><span class="product-badge">GAMING</span><div class="product-icon"><i data-lucide="zap"></i></div><h3 class="product-title">⚡ GAMING RÁPIDO</h3><p class="product-desc">Ping bajo para Free Fire Matamoros.</p><div class="dns-box"><span class="dns-text">one.one.one.one</span></div><button class="btn-comprar" onclick="navigator.clipboard.writeText('one.one.one.one');this.innerText='✅ COPIADO'">COPIAR DNS</button></div>
-
-            <div class="product-card"><span class="product-badge">DESBLOQUEO</span><div class="product-icon"><i data-lucide="unlock"></i></div><h3 class="product-title">🌐 DESBLOQUEA PÁGINAS</h3><p class="product-desc">Abre webs bloqueadas por Telmex.</p><div class="dns-box"><span class="dns-text">dns.google</span></div><button class="btn-comprar" onclick="navigator.clipboard.writeText('dns.google');this.innerText='✅ COPIADO'">COPIAR DNS</button></div>
-
-            <div class="product-card"><span class="product-badge">CONTROL</span><div class="product-icon"><i data-lucide="settings"></i></div><h3 class="product-title">🎛️ CONTROL TOTAL</h3><p class="product-desc">Tú eliges que bloquear con app.</p><div class="dns-box"><span class="dns-text">dns.nextdns.io</span></div><button class="btn-comprar" onclick="navigator.clipboard.writeText('dns.nextdns.io');this.innerText='✅ COPIADO'">COPIAR DNS</button></div>
-
-            <div class="product-card"><span class="product-badge">PRIVADO</span><div class="product-icon"><i data-lucide="lock"></i></div><h3 class="product-title">👁️ PRIVACIDAD SUIZA</h3><p class="product-desc">No guarda nada, 100% anónimo.</p><div class="dns-box"><span class="dns-text">dns.mullvad.net</span></div><button class="btn-comprar" onclick="navigator.clipboard.writeText('dns.mullvad.net');this.innerText='✅ COPIADO'">COPIAR DNS</button></div>
-
-            <div class="product-card"><span class="product-badge" style="background:#ff4444">BLOQUEO</span><div class="product-icon"><i data-lucide="ban" style="color:#ff4444"></i></div><h3 class="product-title">📵 BLOQUEA TIKTOK</h3><p class="product-desc">Bloquea TikTok en todo el cel.</p><div class="dns-box"><span class="dns-text">no-tiktok.ahadns.net</span></div><button class="btn-comprar" onclick="navigator.clipboard.writeText('no-tiktok.ahadns.net');this.innerText='✅ COPIADO'">COPIAR DNS</button></div>
-
-            <div class="product-card"><span class="product-badge" style="background:#ff4444">BLOQUEO</span><div class="product-icon"><i data-lucide="ban" style="color:#ff4444"></i></div><h3 class="product-title">📵 BLOQUEA FACEBOOK</h3><p class="product-desc">Bloquea FB e Instagram.</p><div class="dns-box"><span class="dns-text">no-facebook.ahadns.net</span></div><button class="btn-comprar" onclick="navigator.clipboard.writeText('no-facebook.ahadns.net');this.innerText='✅ COPIADO'">COPIAR DNS</button></div>
-
-            <div class="product-card"><span class="product-badge">GAMER</span><div class="product-icon"><i data-lucide="gamepad-2"></i></div><h3 class="product-title">🎮 GAMER SIN ADS</h3><p class="product-desc">Sin ads sin subir ping.</p><div class="dns-box"><span class="dns-text">p1.freedns.controld.com</span></div><button class="btn-comprar" onclick="navigator.clipboard.writeText('p1.freedns.controld.com');this.innerText='✅ COPIADO'">COPIAR DNS</button></div>
-
-            <div class="product-card"><span class="product-badge">USA</span><div class="product-icon"><i data-lucide="globe"></i></div><h3 class="product-title">🇺🇸 USA ESTABLE</h3><p class="product-desc">Estable para Netflix y streaming.</p><div class="dns-box"><span class="dns-text">dns.aaasdns.com</span></div><button class="btn-comprar" onclick="navigator.clipboard.writeText('dns.aaasdns.com');this.innerText='✅ COPIADO'">COPIAR DNS</button></div>
-
-            <div class="product-card"><span class="product-badge">OPEN</span><div class="product-icon"><i data-lucide="wifi"></i></div><h3 class="product-title">🧅 ANTI-CENSURA</h3><p class="product-desc">Abre todo lo censurado en MX.</p><div class="dns-box"><span class="dns-text">dns.opendns.com</span></div><button class="btn-comprar" onclick="navigator.clipboard.writeText('dns.opendns.com');this.innerText='✅ COPIADO'">COPIAR DNS</button></div>
-
-        </div>
-    </div>
-
-    <footer><p>SENSI HANZX - DNS EDITION v6.0 - 15 DNS DIFERENTES - 2026</p></footer>
-    <script>
-        lucide.createIcons();
-        const div = document.getElementById('particles');
-        for(let i=0;i<30;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';p.style.animationDelay=Math.random()*8+'s';div.appendChild(p);}
-    </script>
+</div>
+<footer style="text-align:center;padding:30px;opacity:.4;border-top:1px solid rgba(0,255,136,.15);margin-top:40px">ANONIMO | 25 DNS EXPLICADOS | hanzx-gaming.github.io/-/ | Instrucciones: Ajustes > DNS Privado > Pega DNS</footer>
 </body>
-  </html>
+                                                                                                                                                                                       </html>
